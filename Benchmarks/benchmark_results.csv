@@ -1,0 +1,8 @@
+LabModule,QueryDescription,Status,ScanCount,LogicalReads,CPUMs,ElapsedMs,ExecutionOperator,ConcurrencyImpact
+02_SARGability,User Account Lookup (YEAR function),Baseline,1,1700,328,4288,Clustered Index Scan,N/A
+02_SARGability,User Account Lookup (Date Range),Optimized,1,418,63,5586,Index Seek (Covering),N/A
+03_Indexing,Post Score Dashboard (Narrow Index),Baseline,1,20784,16,1338,Key Lookup (Clustered),High I/O Overhead
+03_Indexing,Post Score Dashboard (Covering Index),Optimized,1,156,0,0,Index Seek (Covering),Eliminated Lookups
+04_Concurrency,Read Profile (Default Isolation),Baseline,N/A,N/A,N/A,Indefinite,Lock Wait (LCK_M_S),Reader Blocked by Writer
+04_Concurrency,Read Profile (RCSI Mode Enabled),Optimized,1,Active,0,0,Instant Read (TempDB),Zero Blocking Contention
+
